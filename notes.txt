@@ -1,0 +1,28 @@
+psql --username=freecodecamp --dbname=postgres
+sudo service postgresql start
+CREATE DATABASE worldcup;
+\c worldcup
+CREATE TABLE teams();
+CREATE TABLE games();
+ALTER TABLE teams ADD COLUMN team_id SERIAL PRIMARY KEY;
+ALTER TABLE teams ADD COLUMN name VARCHAR(50) UNIQUE NOT NULL;
+
+ALTER TABLE games ADD COLUMN game_id SERIAL PRIMARY KEY;
+ALTER TABLE games ADD COLUMN year INT NOT NULL;
+ALTER TABLE games ADD COLUMN round VARCHAR(50) NOT NULL;
+
+ALTER TABLE table DROP COLUMN table_column;
+
+ALTER TABLE games ADD COLUMN winner_id INT NOT NULL REFERENCES teams(team_id);
+ALTER TABLE games ADD COLUMN opponent_id INT NOT NULL REFERENCES teams(team_id);
+
+ALTER TABLE games ADD COLUMN winner_goals INT NOT NULL;
+ALTER TABLE games ADD COLUMN opponent_goals INT NOT NULL;
+
+chmod +x insert_data.sh
+chmod +x queries.sh
+
+./insert_data.sh
+
+SELECT * FROM teams;
+SELECT * FROM games;
