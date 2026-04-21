@@ -1,4 +1,4 @@
-# World Cup Database (SQL & Bash Automation)
+# World Cup Database
 
 ## 📋 Descrição do Projeto
 Neste projeto, desenvolvi uma base de dados relacional para armazenar estatísticas das fases finais do Campeonato Mundial (desde 2014). 
